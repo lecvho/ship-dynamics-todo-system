@@ -43,6 +43,32 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-he
 .top .meta b{color:var(--ink);font-weight:700}
 .top .meta .k{color:var(--dim);letter-spacing:.1em;font-size:11px;margin-right:6px}
 
+/* ── annual strip：四船年檢一整列 ─────────── */
+.annual-strip{
+  display:flex;align-items:stretch;gap:0;flex:none;
+  background:linear-gradient(180deg,#14101f,#0d0a18);
+  border-bottom:1px solid rgba(244,114,182,.35);
+  padding:0 16px;
+}
+.annual-strip[hidden]{display:none}
+.as-label{
+  display:flex;align-items:center;gap:8px;flex:none;
+  font-size:12px;font-weight:700;letter-spacing:.24em;color:var(--annual);
+  padding-right:16px;
+}
+.as-label i{width:8px;height:8px;border-radius:2px;background:var(--annual);box-shadow:0 0 7px var(--annual)}
+.as-items{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.as-item{
+  display:flex;align-items:baseline;justify-content:center;gap:10px;flex-wrap:wrap;
+  padding:9px 12px;border-left:1px solid #241a33;text-align:center;
+}
+.as-item:hover{background:rgba(244,114,182,.07)}
+.as-item .nm{font-size:16px;font-weight:900;letter-spacing:.06em}
+.as-item .dt{font-size:13.5px;color:var(--mut)}
+.as-item .days{font-size:14px;font-weight:900;color:var(--annual);white-space:nowrap}
+.as-item .days small{font-size:11.5px;font-weight:500;color:var(--dim)}
+.as-item.nearest .days{color:var(--warn)}
+
 /* ── layout ────────────────────────────────── */
 main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 364px;min-height:0}
 .mapwrap{position:relative;flex:1;min-height:520px;background:#081120}
@@ -338,6 +364,15 @@ main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 364px;min-height:0}
   .resetview{width:auto;margin:4px 0 0;padding:6px 12px}
   .legend{display:none}
   .top .meta{gap:12px}
+  .annual-strip{padding:0 8px}
+  .as-label{letter-spacing:.12em;padding-right:10px}
+  .as-items{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .as-item{padding:7px 6px;gap:4px 8px}
+  .as-item:nth-child(3){border-top:1px solid #241a33}
+  .as-item:nth-child(4){border-top:1px solid #241a33}
+  .as-item .nm{font-size:15px}
+  .as-item .dt{font-size:12.5px}
+  .as-item .days{font-size:13px}
 }
 @media (prefers-reduced-motion:reduce){
   .brand .dot,.mk.psc .pin,.smoke-puff,.chain-line,.ripple{animation:none}
@@ -356,6 +391,11 @@ main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 364px;min-height:0}
     <span><span class="k">台北時間</span><b class="mono" id="clock">--:--:--</b></span>
   </div>
 </header>
+
+<section class="annual-strip" id="annualStrip" aria-label="四船年檢時間">
+  <span class="as-label"><i></i>年檢</span>
+  <div class="as-items" id="annualStripItems"></div>
+</section>
 
 <main>
   <div class="mapcol">
@@ -662,6 +702,7 @@ function applyPanels(){
   document.getElementById("sec-sire").hidden    = !layerOn.sire;
   document.getElementById("sec-weather").hidden = !layerOn.weather;
   document.getElementById("sec-annual").hidden  = !layerOn.annual;
+  document.getElementById("annualStrip").hidden = !layerOn.annual;
 }
 
 /* ── ship cards ── */
@@ -714,6 +755,21 @@ function pickShip(id){
   b.addEventListener("click",function(){ pickShip(o.id); });
   pickerBtns[o.id||"all"]=b;
   pickerWrap.appendChild(b);
+});
+
+/* ── annual strip：頁首下四船年檢一整列（安康恆福順序，點選定位該船） ── */
+var stripWrap=document.getElementById("annualStripItems");
+var nearestDays=Math.min.apply(null, SHIPS.map(function(s){return daysTo(s.annual);}));
+SHIPS.forEach(function(s){
+  var d=daysTo(s.annual);
+  var b=document.createElement("button");
+  b.type="button"; b.className="as-item"+(d===nearestDays?" nearest":"");
+  b.setAttribute("aria-label",s.name+"年檢 "+s.annual+"，還有 "+d+" 天，點選定位"+s.name);
+  b.innerHTML='<span class="nm">'+esc(s.name)+'</span>'+
+    '<span class="dt mono">'+s.annual+'</span>'+
+    '<span class="days mono">'+d+' <small>天後</small></span>';
+  b.addEventListener("click",function(){ focusShip(s); });
+  stripWrap.appendChild(b);
 });
 
 /* ── annual list ── */
