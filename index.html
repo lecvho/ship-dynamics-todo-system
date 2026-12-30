@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>船舶動態與會議管理系統</title>
+<style>body{font-family:system-ui,"Microsoft JhengHei",sans-serif;margin:0;background:#0f172a;color:#e2e8f0}header{padding:20px;background:#1e293b}h1{margin:0;font-size:22px}.sub{color:#94a3b8;font-size:13px;margin-top:4px}nav{display:flex;gap:8px;padding:12px 20px}nav button{background:#334155;color:#fff;border:0;padding:10px 18px;border-radius:8px;cursor:pointer;font-size:15px}nav button.on{background:#f97316}main{padding:0 20px 30px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.card{background:#1e293b;border-radius:12px;padding:16px}.card h2{margin:0 0 8px;color:#fb923c}.tag{display:inline-block;padding:2px 10px;border-radius:99px;background:#334155;font-size:12px}.urgent{color:#f87171;font-weight:bold}table{width:100%;border-collapse:collapse;background:#1e293b;border-radius:12px;overflow:hidden}th,td{padding:10px;text-align:left;border-bottom:1px solid #334155;font-size:14px}th{color:#94a3b8}.hide{display:none}</style></head>
+<body><header><h1>船舶動態與會議管理系統</h1><div class="sub">資料更新：2026-12-30 每日查核（船位約略、FPG-Flow 唯讀）</div></header>
+<nav><button class="on" onclick="show(0,this)">船舶動態</button><button onclick="show(1,this)">待辦事項</button><button onclick="show(2,this)">會議管理</button></nav>
+<main>
+<section id="s0"><div class="grid">
+<div class="card"><h2>安華</h2><span class="tag">錨泊待命</span><p>麥寮外海<br>12/30 進 E09S4 裝 PX 15,000<br>下一港：南通<br>年檢：2027-06-21</p></div>
+<div class="card"><h2>康華</h2><span class="tag">錨泊待命</span><p>麥寮附近<br>12/31 15:00 進 E06N2 裝 MEG 15,000／DEG 3,000<br>下一港：嘉興<br>年檢：2027-08-10</p></div>
+<div class="card"><h2>恆華</h2><span class="tag">靠泊</span><p>麥寮 E6-2<br>12/31 14:00 離港，裝 MX 5,000／PX 10,000<br>下一港：張家港<br>年檢：2027-11-04</p></div>
+<div class="card"><h2>福華</h2><span class="tag">航行中</span><p>往舟山，ETA 待確認<br>下一港：舟山<br>年檢：2028-02-02</p></div>
+</div></section>
+<section id="s1" class="hide"><table><tr><th>船舶</th><th>事項</th><th>狀態</th></tr>
+<tr><td>康華</td><td class="urgent">急件材料：HOT WATER CIRCULATING PUMP 完整組等 8 項</td><td>待處理</td></tr>
+<tr><td>恆華</td><td class="urgent">急件材料：SCBA 高壓軟管組附壓力指示器 2 組</td><td>待處理</td></tr>
+<tr><td>全船</td><td>FPG-Flow 待辦共 12 件（領料單、盤點表、工程委託單、考核彙總表等）</td><td>待處理</td></tr></table></section>
+<section id="s2" class="hide"><table><tr><th>時間</th><th>會議</th><th>參加者</th></tr>
+<tr><td>2026-12-30 14:00</td><td>FPMC 線上研討會「近期訪船案例分享」</td><td>林建宏輪機長、廖麗蓁船長</td></tr></table></section>
+</main><script>function show(i,b){document.querySelectorAll('section').forEach((s,j)=>s.classList.toggle('hide',i!==j));document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on')}</script></body></html>
