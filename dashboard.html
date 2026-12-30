@@ -13,8 +13,8 @@
 :root{
   --bg:#060a11; --panel:#0b1220; --panel2:#0e1728; --line:#1b2a42; --line2:#26395a;
   --ink:#e6eef8; --mut:#8fa3bd; --dim:#5d718c;
-  --ship:#22d3ee; --shipico:#ff7a1a; --port:#f5b83d; --psc:#fb4d6d; --sire:#a78bfa; --wx:#34d399; --annual:#f472b6;
-  --ok:#34d399; --warn:#f5b83d;
+  --ship:#22d3ee; --shipico:#ffe600; --port:#facc15; --psc:#fb4d6d; --sire:#a78bfa; --wx:#34d399; --annual:#f472b6;
+  --ok:#34d399; --warn:#facc15;
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
@@ -113,7 +113,7 @@ main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 364px;min-height:0}
 .mk .pin{
   display:block;width:15px;height:15px;border-radius:50%;border:2.5px solid #0a0f18;position:relative;
 }
-.ship-ico{display:block;width:54px;height:auto;filter:drop-shadow(0 2px 6px rgba(255,122,26,.55)) drop-shadow(0 1px 2px rgba(0,0,0,.85))}
+.ship-ico{display:block;width:54px;height:auto;filter:drop-shadow(0 2px 6px rgba(255,230,0,.55)) drop-shadow(0 1px 2px rgba(0,0,0,.85))}
 #map .maplibregl-marker{overflow:visible}
 /* 船圖標：元素中心（72×34）即座標點，船身置中不偏移；標籤絕對定位，不影響中心 */
 .mk.ship{position:relative;width:72px;min-width:72px;height:34px;overflow:visible;transform:none}
@@ -128,7 +128,7 @@ main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 364px;min-height:0}
   position:absolute;left:50%;top:calc(100% + 3px);transform:translateX(-50%);
   margin-top:0;font-size:13.5px;line-height:1.35;padding:2px 12px;flex:none;
 }
-.mk.ship.mk--on .ship-ico{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 2px 8px rgba(255,122,26,.95))}
+.mk.ship.mk--on .ship-ico{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 2px 8px rgba(255,230,0,.95))}
 .mk.ship.mk--on .lb{border-color:#fff}
 .legend .ship-ico{display:inline-block;width:34px;vertical-align:-5px;margin-right:5px}
 .fb-pin.ship-pin{background:var(--shipico)}
@@ -137,18 +137,18 @@ main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 364px;min-height:0}
 .fb-hull .ship-ico{width:44px;flex:none}
 .fb-mk.k-ship{
   z-index:5;justify-content:center;padding:4px 14px;font-size:14px;
-  background:rgba(7,12,20,.88);border:1px solid rgba(255,122,26,.65);
+  background:rgba(7,12,20,.88);border:1px solid rgba(255,230,0,.65);
 }
 .fb-mk.k-ship span{flex:none;white-space:nowrap}
 .ship .ship-ico{width:46px;flex:none;align-self:center}
-.mk.port .pin{background:var(--port);width:11px;height:11px;box-shadow:0 0 10px rgba(245,184,61,.7)}
+.mk.port .pin{background:var(--port);width:11px;height:11px;box-shadow:0 0 10px rgba(250,204,21,.7)}
 .mk.psc .pin{background:var(--psc);width:12px;height:12px;box-shadow:0 0 0 0 rgba(251,77,109,.55);animation:ring 2s infinite}
 @keyframes ring{0%{box-shadow:0 0 0 0 rgba(251,77,109,.55)}100%{box-shadow:0 0 0 18px rgba(251,77,109,0)}}
 .mk .lb{
   margin-top:5px;font-size:12px;font-weight:700;letter-spacing:.06em;color:#eaf4ff;white-space:nowrap;
   background:rgba(7,12,20,.82);border:1px solid rgba(120,160,210,.35);border-radius:5px;padding:1px 7px;
 }
-.mk.ship .lb{border-color:rgba(255,122,26,.65)}
+.mk.ship .lb{border-color:rgba(255,230,0,.65)}
 .mk--on .pin{outline:2px solid #fff;outline-offset:2px}
 #fbMarkers{position:absolute;inset:0;overflow:hidden}
 .fb-mk{
@@ -158,8 +158,8 @@ main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 364px;min-height:0}
   font-size:12px;font-weight:700;letter-spacing:.05em;color:#eaf4ff;white-space:nowrap;
 }
 .fb-mk i{width:9px;height:9px;border-radius:50%;flex:none}
-.fb-mk.k-ship{border-color:rgba(255,122,26,.65)}
-.fb-mk.k-port{border-color:rgba(245,184,61,.55)} .fb-mk.k-port i{background:var(--port)}
+.fb-mk.k-ship{border-color:rgba(255,230,0,.65)}
+.fb-mk.k-port{border-color:rgba(250,204,21,.55)} .fb-mk.k-port i{background:var(--port)}
 .fb-mk.k-psc{border-color:rgba(251,77,109,.6)} .fb-mk.k-psc i{background:var(--psc)}
 .fb-pin{position:absolute;transform:translate(-50%,-50%);z-index:2;pointer-events:none;width:13px;height:13px;border-radius:50%;border:2.5px solid #0a0f18}
 #fbMarkers>svg{position:absolute;inset:0;width:100%;height:100%;z-index:1}
@@ -171,23 +171,23 @@ main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 364px;min-height:0}
 .mk.weather::before{
   content:"";position:absolute;top:-34px;left:50%;transform:translateX(-50%);
   width:110px;height:110px;border-radius:50%;pointer-events:none;
-  background:radial-gradient(circle,rgba(245,184,61,.28) 0%,rgba(245,184,61,.10) 55%,transparent 72%);
+  background:radial-gradient(circle,rgba(250,204,21,.28) 0%,rgba(250,204,21,.10) 55%,transparent 72%);
 }
 .mk.weather.fog::before{background:radial-gradient(circle,rgba(148,163,184,.30) 0%,rgba(148,163,184,.10) 55%,transparent 72%)}
 .mk .wx-pin{
   position:relative;z-index:1;font-size:12px;font-weight:900;letter-spacing:.04em;white-space:nowrap;
   color:#0a0f18;background:var(--warn);border:2px solid #0a0f18;border-radius:99px;padding:2px 10px;
-  box-shadow:0 0 14px rgba(245,184,61,.75);
+  box-shadow:0 0 14px rgba(250,204,21,.75);
 }
 .mk.weather.fog .wx-pin{background:#a8bdd4;box-shadow:0 0 14px rgba(148,163,184,.7)}
-.mk.weather .lb{position:relative;z-index:1;border-color:rgba(245,184,61,.55)}
-.fb-mk.k-weather{border-color:rgba(245,184,61,.65)} .fb-mk.k-weather i{background:var(--warn)}
+.mk.weather .lb{position:relative;z-index:1;border-color:rgba(250,204,21,.55)}
+.fb-mk.k-weather{border-color:rgba(250,204,21,.65)} .fb-mk.k-weather i{background:var(--warn)}
 .fb-mk.k-weather.fog{border-color:rgba(148,163,184,.65)} .fb-mk.k-weather.fog i{background:#a8bdd4}
 
 /* weather panel */
 .wx-alert{
-  border:1px solid rgba(245,184,61,.6);background:rgba(245,184,61,.09);border-radius:12px;
-  padding:11px 14px;margin-bottom:12px;font-size:13.5px;line-height:1.65;color:#f5e3bb;
+  border:1px solid rgba(250,204,21,.6);background:rgba(250,204,21,.09);border-radius:12px;
+  padding:11px 14px;margin-bottom:12px;font-size:13.5px;line-height:1.65;color:#fef3c7;
 }
 .wx-alert b{color:var(--warn)}
 .wx-tl{margin:0 0 12px;padding:0;list-style:none}
@@ -226,7 +226,7 @@ main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 364px;min-height:0}
 .ship .row1{display:flex;align-items:center;gap:10px}
 .ship .nm{font-size:18px;font-weight:900;letter-spacing:.06em}
 .ship .st{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;letter-spacing:.06em}
-.st.anchor{color:var(--warn);background:rgba(245,184,61,.13)}
+.st.anchor{color:var(--warn);background:rgba(250,204,21,.13)}
 .st.berth{color:var(--ok);background:rgba(52,211,153,.13)}
 .st.sail{color:var(--ship);background:rgba(34,211,238,.13)}
 .ship .where{margin-left:auto;font-size:12.5px;color:var(--mut);text-align:right}
@@ -527,25 +527,25 @@ var HOME = {center:{lat:25, lng:121}, zoom:6};
 var view = {center:{lat:HOME.center.lat, lng:HOME.center.lng}, zoom:HOME.zoom};
 var mapHandle = null, currentPlaces = [], selectedShip = null, mapFailed = false;
 
-/* 橘色化學船側面圖標（約 2 萬噸級樣式：船尾上層建築＋煙囪、甲板貨艙與管路、吊臂、橘色船體） */
+/* 黃色化學船側面圖標（約 2 萬噸級樣式：船尾上層建築＋煙囪、甲板貨艙與管路、吊臂、黃色船體） */
 function shipIcon(){
   return '<svg class="ship-ico" viewBox="0 0 76 30" aria-hidden="true" focusable="false">'
-  + '<path d="M7 3h6l1 9H8z" fill="#9a3412"/><rect x="7" y="3" width="6" height="2.4" fill="#1c1917"/>'
-  + '<rect x="7.6" y="6.2" width="5.4" height="1.7" fill="#ffedd5"/>'
-  + '<path d="M18.5 8V2.6" stroke="#fed7aa" stroke-width="1.2" stroke-linecap="round"/>'
-  + '<circle cx="18.5" cy="2.4" r="1" fill="#ffedd5"/>'
-  + '<path d="M13 17V8h11v9z" fill="#ffb066" stroke="#7c2d12" stroke-width=".8"/>'
+  + '<path d="M7 3h6l1 9H8z" fill="#a16207"/><rect x="7" y="3" width="6" height="2.4" fill="#1c1917"/>'
+  + '<rect x="7.6" y="6.2" width="5.4" height="1.7" fill="#fef9c3"/>'
+  + '<path d="M18.5 8V2.6" stroke="#fef08a" stroke-width="1.2" stroke-linecap="round"/>'
+  + '<circle cx="18.5" cy="2.4" r="1" fill="#fef9c3"/>'
+  + '<path d="M13 17V8h11v9z" fill="#ffee58" stroke="#713f12" stroke-width=".8"/>'
   + '<rect x="15" y="9.4" width="7" height="2" rx=".6" fill="#172554"/>'
-  + '<circle cx="16" cy="14" r=".75" fill="#7c2d12"/><circle cx="19" cy="14" r=".75" fill="#7c2d12"/><circle cx="22" cy="14" r=".75" fill="#7c2d12"/>'
-  + '<path d="M36 17V8.2M36 8.6l8.5 2.6" stroke="#fed7aa" stroke-width="1.4" stroke-linecap="round" fill="none"/>'
-  + '<path d="M65 17V9.4M62.8 11h4.4" stroke="#fed7aa" stroke-width="1.2" stroke-linecap="round"/>'
-  + '<rect x="26" y="13.8" width="8" height="3.2" rx="1.8" fill="#ff9a3d" stroke="#7c2d12" stroke-width=".7"/>'
-  + '<rect x="38.5" y="13.8" width="8" height="3.2" rx="1.8" fill="#ff9a3d" stroke="#7c2d12" stroke-width=".7"/>'
-  + '<rect x="51" y="13.8" width="8" height="3.2" rx="1.8" fill="#ff9a3d" stroke="#7c2d12" stroke-width=".7"/>'
-  + '<path d="M25 12.4h38M30 12.4v1.6M42.5 12.4v1.6M55 12.4v1.6" stroke="#ffedd5" stroke-width="1.5" stroke-linecap="round" fill="none"/>'
-  + '<path d="M3 17h69l-7 7.5H15L6 20.5z" fill="#ff7a1a" stroke="#7c2d12" stroke-width=".9" stroke-linejoin="round"/>'
-  + '<path d="M8.4 21.9h57.6l-2 2.6H15z" fill="#9a3412" opacity=".55"/>'
-  + '<circle cx="20" cy="19.6" r=".7" fill="#7c2d12"/><circle cx="27" cy="19.6" r=".7" fill="#7c2d12"/><circle cx="34" cy="19.6" r=".7" fill="#7c2d12"/><circle cx="41" cy="19.6" r=".7" fill="#7c2d12"/>'
+  + '<circle cx="16" cy="14" r=".75" fill="#713f12"/><circle cx="19" cy="14" r=".75" fill="#713f12"/><circle cx="22" cy="14" r=".75" fill="#713f12"/>'
+  + '<path d="M36 17V8.2M36 8.6l8.5 2.6" stroke="#fef08a" stroke-width="1.4" stroke-linecap="round" fill="none"/>'
+  + '<path d="M65 17V9.4M62.8 11h4.4" stroke="#fef08a" stroke-width="1.2" stroke-linecap="round"/>'
+  + '<rect x="26" y="13.8" width="8" height="3.2" rx="1.8" fill="#ffef5c" stroke="#713f12" stroke-width=".7"/>'
+  + '<rect x="38.5" y="13.8" width="8" height="3.2" rx="1.8" fill="#ffef5c" stroke="#713f12" stroke-width=".7"/>'
+  + '<rect x="51" y="13.8" width="8" height="3.2" rx="1.8" fill="#ffef5c" stroke="#713f12" stroke-width=".7"/>'
+  + '<path d="M25 12.4h38M30 12.4v1.6M42.5 12.4v1.6M55 12.4v1.6" stroke="#fef9c3" stroke-width="1.5" stroke-linecap="round" fill="none"/>'
+  + '<path d="M3 17h69l-7 7.5H15L6 20.5z" fill="#ffe600" stroke="#713f12" stroke-width=".9" stroke-linejoin="round"/>'
+  + '<path d="M8.4 21.9h57.6l-2 2.6H15z" fill="#a16207" opacity=".55"/>'
+  + '<circle cx="20" cy="19.6" r=".7" fill="#713f12"/><circle cx="27" cy="19.6" r=".7" fill="#713f12"/><circle cx="34" cy="19.6" r=".7" fill="#713f12"/><circle cx="41" cy="19.6" r=".7" fill="#713f12"/>'
   + '</svg>';
 }
 document.getElementById("legendShip").innerHTML=shipIcon();
@@ -742,7 +742,7 @@ function renderFallbackMarkers(){
   var FB_SHIP_LABEL={"anhua":[-82,0],"kanghua":[0,-38],"henghua":[-70,36],"fuhua":[0,38]};
   var MOBILE_FB_SHIP_LABEL={"anhua":[-122,-2],"henghua":[-70,-14]};
   var SHORT_WX={"海峽北部 1/1":"海峽北·陣風10","海峽南部 1/1":"海峽南·陣風10","東海 12/31下午":"東海·陣風10","浙江／花鳥山":"花鳥山·霧"};
-  var LINE={ship:"#ff7a1a",port:"#f5b83d",psc:"#fb4d6d",weather:"#f5b83d"};
+  var LINE={ship:"#ffe600",port:"#facc15",psc:"#fb4d6d",weather:"#facc15"};
   function px(lat,lng){
     var s=Math.sin(lat*Math.PI/180);
     return {x:(lng+180)/360*16384, y:(0.5-Math.log((1+s)/(1-s))/(4*Math.PI))*16384};
